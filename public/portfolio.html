@@ -3,1149 +3,852 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Vicarte Interior Concept — Portfolio of bespoke kitchens, custom cabinetries, aluminum systems, and interior design in Cebu, Philippines." />
-  <title>Portfolio — Vicarte Interior Concept</title>
+  <meta name="description" content="Vicarte Interior Concept projects: kitchens, cabinetry, aluminum systems and interiors in Cebu and Metro Manila." />
+  <title>Projects — Vicarte Interior Concept</title>
   <link rel="icon" type="image/jpeg" href="/logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-
   <style>
     /* =============================================
-       TOKEN SYSTEM — identical to the homepage
+       TOKEN SYSTEM — identical to the rest of the site
        ============================================= */
     :root {
-      --navy:           #1a2840;
-      --navy-mid:       #1e2d4a;
-      --navy-light:     #2b3f65;
-      --gold:           #b8975a;
-      --gold-light:     #d4b07a;
-      --gold-pale:      #f0e4ce;
-      --white:          #ffffff;
-      --off-white:      #f8f6f2;
-      --grey:           #6b7280;
-      --grey-light:     #e8e3db;
-      --text:           #1f1f1f;
-      --aluminum:       #9aa3ad;
+      --navy: #111A27;
+      --navy-mid: #192536;
+      --navy-light: #24344A;
+      --gold: #C5A46A;
+      --gold-light: #D8BB86;
+      --gold-pale: #f0e4ce;
+      --white: #F5F2EC;
+      --off-white: #F3F0EA;
+      --grey: #6b7280;
+      --grey-light: #e8e3db;
+      --text: #1f1f1f;
+      --aluminum: #9aa3ad;
       --aluminum-light: #c7ced4;
 
+      /* spacing */
       --section-pad: clamp(72px, 10vw, 120px);
-      --container:   1280px;
-      --gallery-container: 1920px;
-      --gap:         clamp(24px, 4vw, 56px);
+      --container: 1280px;
+      --gap: clamp(24px, 4vw, 56px);
 
+      /* transitions */
       --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
-    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--navy); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-    img { display: block; max-width: 100%; }
-    a { color: inherit; }
-    button { font-family: inherit; }
-
-    .container { max-width: var(--container); margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-size: 12px; font-weight: 600; letter-spacing: 0.28em;
-      text-transform: uppercase; color: var(--gold); margin-bottom: 18px;
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    .eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--gold); flex-shrink: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
 
     /* =============================================
-       NAVIGATION — matches homepage exactly
+       NAVIGATION
        ============================================= */
+    .skip-link { position: fixed; left: 16px; top: -80px; z-index: 300; padding: 12px 18px; background: var(--gold); color: var(--navy); font-size: 13px; font-weight: 600; }
+    .skip-link:focus { top: 12px; }
+
     #navbar {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      position: fixed; inset: 0 0 auto 0; z-index: 200; height: 80px;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 clamp(20px, 4vw, 48px); height: 74px;
-      transition: transform 0.45s var(--ease), opacity 0.35s var(--ease), visibility 0.45s var(--ease);
+      padding: 0 clamp(20px, 4vw, 48px);
+      border-bottom: 1px solid transparent;
+      transition: height .3s var(--ease), background .3s, border-color .3s;
     }
-    /* Navbar only lives on the hero — once the hero scrolls out, it's gone for good
-       (not just faded) until the person scrolls back up into it. */
-    #navbar.hide-navbar {
-      transform: translateY(-100%);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .navbar-shade {
-      position: absolute; inset: 0; z-index: 0;
-      background: linear-gradient(to bottom, rgba(8,14,24,0.38) 0%, rgba(8,14,24,0.20) 60%, transparent 100%);
-      opacity: 1;
-      pointer-events: none;
-    }
-
+    .navbar-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgba(17, 26, 39, .75), transparent); transition: opacity .3s; }
+    #navbar.scrolled { height: 68px; background: rgba(17, 26, 39, .88); border-bottom-color: rgba(197, 164, 106, .22); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    #navbar.scrolled .navbar-shade { opacity: 0; }
     .nav-logo, .nav-links, .hamburger { position: relative; z-index: 1; }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; letter-spacing: 4px; line-height: 1; color: var(--white); text-decoration: none; }
+    .nav-logo small { display: block; margin-top: 4px; font-family: 'Inter', sans-serif; font-size: 9px; font-weight: 600; letter-spacing: 4.5px; color: var(--gold-light); }
 
-    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 600; letter-spacing: 3px; color: var(--white); line-height: 1; text-decoration: none; }
-    .nav-logo small { display: block; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 4px; color: var(--gold-light); margin-top: 2px; }
-
-    .nav-links { display: flex; gap: 0; list-style: none; align-items: center; }
-    .nav-links > li > a {
-      display: block; padding: 8px 18px;
-      font-size: 15px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
-      color: rgba(255,255,255,0.82); text-decoration: none;
-      transition: color 0.2s;
+    .nav-links { display: flex; align-items: center; list-style: none; }
+    .nav-links > li > a:not(.nav-cta-btn) {
+      display: block; position: relative; margin: 0 16px; padding: 10px 0;
+      font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--white); text-decoration: none; transition: color .25s;
     }
-    .nav-links > li > a:hover, .nav-links > li > a.current { color: var(--gold-light); }
+    .nav-links > li > a:not(.nav-cta-btn)::before { content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
+    .nav-links > li > a:not(.nav-cta-btn):hover, .nav-links > li > a[aria-current] { color: var(--gold-light); }
+    .nav-links > li > a:not(.nav-cta-btn):hover::before, .nav-links > li > a[aria-current]::before { transform: scaleX(1); }
+    .nav-cta-btn { display: inline-block; margin-left: 16px; padding: 13px 24px; background: var(--gold); color: var(--navy); border-radius: 2px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; transition: background .25s, box-shadow .25s; }
+    .nav-cta-btn:hover, .nav-cta-btn[aria-current] { background: var(--gold-light); }
+    .nav-cta-btn[aria-current] { box-shadow: 0 0 0 3px rgba(216, 187, 134, .3); }
 
-    .nav-cta-btn {
-      margin-left: 16px;
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--gold); color: var(--white) !important;
-      padding: 10px 22px !important; border-radius: 4px;
-      font-size: 11px !important; font-weight: 600 !important;
-      letter-spacing: 0.12em !important; text-transform: uppercase;
-      transition: background 0.2s, transform 0.2s !important;
-    }
-    .nav-cta-btn:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
-
-    /* Dropdown */
     .nav-dropdown { position: relative; }
-    .nav-dropdown > a::after { content: ''; display: inline-block; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); margin-left: 6px; opacity: 0.6; }
-    .nav-dropdown::after {
-      content: ''; position: absolute; top: 100%; left: 50%;
-      transform: translateX(-50%);
-      width: 100%; min-width: 250px; height: 22px;
-    }
+    .nav-dropdown > a::after { content: ''; display: inline-block; width: 5px; height: 5px; margin-left: 8px; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg) translateY(-2px); }
+    .nav-dropdown::after { content: ''; position: absolute; top: 100%; left: 0; width: 100%; height: 18px; }
     .dropdown-panel {
-      position: absolute; top: calc(100% + 14px); left: 50%;
-      transform: translateX(-50%) translateY(8px);
-      background: linear-gradient(165deg, var(--gold-light) 0%, var(--gold) 100%);
-      border-radius: 8px;
-      box-shadow: 0 28px 64px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.15);
-      min-width: 250px; padding: 10px;
-      opacity: 0; visibility: hidden;
-      transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0.3s;
-      pointer-events: none;
+      position: absolute; top: calc(100% + 14px); left: 50%; min-width: 240px; padding: 8px;
+      background: var(--navy-mid); border: 1px solid rgba(197, 164, 106, .25); border-top: 2px solid var(--gold);
+      opacity: 0; visibility: hidden; transform: translate(-50%, 8px);
+      transition: opacity .25s, transform .25s, visibility .25s;
     }
-    .dropdown-panel::before {
-      content: '';
-      position: absolute; top: -6px; left: 50%; transform: translateX(-50%) rotate(45deg);
-      width: 12px; height: 12px;
-      background: var(--gold-light);
-    }
-    .nav-dropdown:hover .dropdown-panel,
-    .nav-dropdown.open .dropdown-panel {
-      opacity: 1; visibility: visible;
-      transform: translateX(-50%) translateY(0);
-      pointer-events: auto;
-    }
-    .dropdown-panel a {
-      display: flex; align-items: center; gap: 12px;
-      padding: 14px 18px;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 18px; font-weight: 500; letter-spacing: 0.02em;
-      color: var(--white); text-decoration: none; border-radius: 5px;
-      transition: background 0.25s, color 0.25s, padding-left 0.25s;
-      position: relative;
-    }
-    .dropdown-panel a::before {
-      content: ''; width: 4px; height: 4px; border-radius: 50%;
-      background: var(--white); opacity: 0; flex-shrink: 0;
-      transition: opacity 0.25s;
-    }
-    .dropdown-panel a:hover {
-      background: rgba(255,255,255,0.18);
-      color: var(--white);
-      padding-left: 24px;
-    }
-    .dropdown-panel a:hover::before { opacity: 1; }
-    .dropdown-panel a + a { border-top: 1px solid rgba(255,255,255,0.2); }
+    .nav-dropdown:hover .dropdown-panel, .nav-dropdown.open .dropdown-panel, .nav-dropdown:focus-within .dropdown-panel { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+    .nav-dropdown.dismissed .dropdown-panel { opacity: 0; visibility: hidden; }
+    .dropdown-panel a { display: block; padding: 12px 14px; font-size: 13px; color: var(--text-2); text-decoration: none; transition: color .2s, background .2s; }
+    .dropdown-panel a:hover, .dropdown-panel a:focus-visible { color: var(--gold-light); background: rgba(197, 164, 106, .08); }
 
-    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
-    .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--white); transition: 0.3s; border-radius: 2px; }
-    .mobile-overlay {
-      display: none; position: fixed; inset: 0; z-index: 190;
-      background: var(--navy); flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-    }
+    .hamburger { display: none; flex-direction: column; gap: 6px; padding: 12px; background: none; border: 0; cursor: pointer; }
+    .hamburger span { display: block; width: 24px; height: 1px; background: var(--white); }
+    .mobile-overlay { display: none; position: fixed; inset: 0; z-index: 210; overflow-y: auto; flex-direction: column; align-items: center; justify-content: safe center; gap: 4px; padding: 80px 24px 40px; background: var(--navy); }
     .mobile-overlay.open { display: flex; }
-    .mobile-overlay a { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 300; color: var(--white); text-decoration: none; padding: 12px 0; transition: color 0.2s; }
-    .mobile-overlay a:hover { color: var(--gold-light); }
-    .mobile-overlay .mob-close { position: absolute; top: 20px; right: 24px; background: none; border: none; color: var(--white); font-size: 30px; cursor: pointer; }
-
-    .scroll-progress { position: fixed; top: 0; left: 0; height: 2px; width: 0%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); z-index: 210; transition: width 0.1s linear; }
-
-    /* =============================================
-       MOBILE FLOATING MENU BUTTON
-       Since the full navbar only appears on the hero, mobile visitors
-       need a persistent, lightweight way back into navigation once
-       they've scrolled past it.
-       ============================================= */
-    .mobile-fab {
-      display: none;
-      position: fixed; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); right: calc(18px + env(safe-area-inset-right, 0px)); z-index: 150;
-      width: 52px; height: 52px; border-radius: 50%;
-      background: var(--gold); border: none; cursor: pointer;
-      align-items: center; justify-content: center; flex-direction: column; gap: 4px;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.1);
-      opacity: 0; transform: scale(0.75) translateY(10px); pointer-events: none;
-      transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), background 0.2s;
-    }
-    .mobile-fab span { display: block; width: 20px; height: 1.5px; background: var(--white); border-radius: 2px; transition: 0.2s; }
-    .mobile-fab:active { background: var(--gold-light); }
-    body.past-hero .mobile-fab {
-      opacity: 1; transform: scale(1) translateY(0); pointer-events: auto;
-    }
-
-    /* =============================================
-       PAGE HERO
-       ============================================= */
-    #page-hero {
-      min-height: 60vh; position: relative;
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden; background: var(--navy);
-      background-image: url('/images/aluminum1.jpg');
-      background-size: cover; background-position: center;
-    }
-    #page-hero::after {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(160deg, rgba(10,18,32,0.85) 0%, rgba(26,40,64,0.72) 60%, rgba(10,18,32,0.6) 100%);
-    }
-    #page-hero::before {
-      content: '';
-      position: absolute; left: 0; right: 0; bottom: 0; height: 120px; z-index: 1;
-      background: linear-gradient(to bottom, transparent 0%, rgba(16,26,44,0.9) 100%);
-      pointer-events: none;
-    }
-    .page-hero-content { position: relative; z-index: 2; text-align: center; padding: 60px clamp(16px,4vw,64px) 40px; max-width: 100%; margin: 0 auto; width: 100%; }
-    .breadcrumb { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 28px; }
-    .breadcrumb a { text-decoration: none; color: rgba(255,255,255,0.5); transition: color 0.2s; }
-    .breadcrumb a:hover { color: var(--gold-light); }
-    .breadcrumb .sep { color: var(--gold); }
-    .breadcrumb .current { color: var(--gold-light); }
-    .page-hero-title {
-      font-family: 'Cormorant Garamond', serif; text-align: center; font-size: clamp(52px, 8vw, 100px); font-weight: 300; line-height: 1.05;
-      color: var(--white); margin-bottom: 24px;
-    }
-    .page-hero-title em { font-style: italic; color: var(--gold-light);}
-    .page-hero-sub {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: clamp(20px, 2.2vw, 26px);
-      font-weight: 400;
-      line-height: 1.65;
-      letter-spacing: 0.01em;
-      color: rgba(255,255,255,0.78);
-      max-width: 620px;
-      margin: 0 auto;
-      position: relative;
-    }
-    .page-hero-sub .quote-mark { color: var(--gold-light); font-style: normal; font-size: 1.4em; line-height: 0; vertical-align: -0.08em; }
+    .mobile-overlay a { padding: 11px 0; font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 300; color: var(--white); text-decoration: none; }
+    .mobile-overlay a:hover, .mobile-overlay a[aria-current] { color: var(--gold-light); }
+    .mobile-overlay .mob-close { position: absolute; top: 14px; right: 14px; width: 48px; height: 48px; background: none; border: 0; color: var(--white); font-size: 24px; cursor: pointer; }
 
     /* =============================================
        BUTTONS
        ============================================= */
     .btn-gold {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--gold); color: var(--white);
-      padding: 14px 34px; font-size: 12px; font-weight: 600;
-      letter-spacing: 0.16em; text-transform: uppercase;
-      text-decoration: none; border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold);
+      color: var(--white);
+      padding: 14px 34px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 3px;
       transition: background 0.25s, transform 0.2s, box-shadow 0.2s;
     }
-    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(184,151,90,0.35); }
 
-    .btn-ghost {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: transparent; color: var(--white);
-      padding: 13px 34px; font-size: 12px; font-weight: 600;
-      letter-spacing: 0.16em; text-transform: uppercase;
-      text-decoration: none; border-radius: 3px;
-      border: 1px solid rgba(255,255,255,0.28);
-      transition: border-color 0.25s, background 0.25s, transform 0.2s;
-    }
-    .btn-ghost:hover { border-color: var(--gold-light); background: rgba(184,151,90,0.1); transform: translateY(-2px); }
-
-    /* =============================================
-       FILTER BAR
-       ============================================= */
-    #filter-bar {
-      position: sticky; top: 0; z-index: 60;
-      background: rgba(16,26,44,0.72);
-      backdrop-filter: blur(14px) saturate(140%);
-      -webkit-backdrop-filter: blur(14px) saturate(140%);
-      border-bottom: 1px solid rgba(212,176,122,0.16);
-      box-shadow: 0 12px 40px rgba(0,0,0,0.22);
-    }
-    .filter-row {
-      display: flex; align-items: center; justify-content: center;
-      gap: clamp(4px, 2vw, 10px); flex-wrap: wrap;
-      max-width: var(--gallery-container); margin: 0 auto;
-      padding: 0 clamp(20px,4vw,48px);
-    }
-    .filter-btn {
-      background: none; border: none; border-bottom: 2px solid transparent;
-      color: rgba(255,255,255,0.55);
-      padding: 22px 20px 19px;
-      font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
-      cursor: pointer; display: flex; align-items: center; gap: 9px;
-      transition: color 0.25s, border-color 0.25s;
-      white-space: nowrap;
-    }
-    .filter-btn svg { width: 13px; height: 13px; opacity: 0.75; }
-    .filter-btn:hover { color: rgba(255,255,255,0.92); }
-    .filter-btn.active { color: var(--gold-light); border-bottom-color: var(--gold); }
-    .filter-btn .tab-badge {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 8px; font-weight: 700; letter-spacing: 0.06em;
-      background: linear-gradient(135deg, var(--aluminum-light), var(--aluminum));
-      color: #1a1f24; padding: 2px 7px; border-radius: 999px; margin-left: 2px;
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(197, 164, 106, 0.35);
     }
 
     /* =============================================
-       GALLERY — large-format masonry, premium framing
-       ============================================= */
-    #gallery {
-      position: relative;
-      background: linear-gradient(180deg, #101a2c 0%, #16233a 100%);
-      padding: clamp(32px,4vw,48px) 0 var(--section-pad);
-      overflow: hidden;
-    }
-    #gallery::before {
-      content: '';
-      position: absolute; inset: 0; pointer-events: none;
-      background-image:
-        linear-gradient(rgba(199,206,212,0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(199,206,212,0.035) 1px, transparent 1px);
-      background-size: 48px 48px;
-      -webkit-mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 30%, transparent 100%);
-      mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 30%, transparent 100%);
-    }
-    .gallery-wrap { position: relative; z-index: 1; max-width: var(--gallery-container); margin: 0 auto; padding: 0 clamp(12px,2vw,32px); }
-
-    .gallery-heading {
-      display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap;
-      margin-bottom: clamp(28px,4vw,40px);
-      padding: 0 clamp(8px,1vw,20px) 22px;
-      border-bottom: 1px solid rgba(199,206,212,0.14);
-    }
-    .gallery-heading h2 {
-      font-family: 'Cormorant Garamond', serif; font-weight: 300;
-      font-size: clamp(28px, 3vw, 38px); color: var(--white); line-height: 1.1;
-    }
-    .gallery-heading h2 em { font-style: italic; color: var(--gold-light); }
-    .gallery-count {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4);
-    }
-    .gallery-count b { color: var(--gold-light); font-weight: 500; }
-
-    .portfolio-grid { column-count: 2; column-gap: 14px; }
-    @media (min-width: 1900px) { .portfolio-grid { column-count: 3; } }
-    @media (max-width: 900px)  { .portfolio-grid { column-count: 1; } }
-
-    .ig-post {
-      position: relative; overflow: hidden; break-inside: avoid;
-      margin-bottom: 14px; border-radius: 6px; cursor: pointer;
-      background: var(--navy-light);
-      box-shadow: 0 4px 24px rgba(0,0,0,0.24), 0 0 0 1px rgba(212,176,122,0);
-      transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
-    }
-    .ig-post:hover { transform: translateY(-6px); box-shadow: 0 28px 64px rgba(0,0,0,0.48), 0 0 0 1px rgba(212,176,122,0.35); }
-    .ig-post-thumb { width: 100%; position: relative; }
-    .ig-post-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s var(--ease); }
-    .ig-post:hover .ig-post-thumb img { transform: scale(1.06); }
-
-    .ig-post-frame {
-      position: absolute; inset: 10px; z-index: 3; pointer-events: none;
-      border: 1px solid rgba(212,176,122,0); border-radius: 3px;
-      transition: border-color 0.6s var(--ease);
-    }
-    .ig-post:hover .ig-post-frame { border-color: rgba(212,176,122,0.45); }
-
-    /* organic height variety for a true masonry feel */
-    .portfolio-grid .ig-post:nth-child(6n+1) .ig-post-thumb { aspect-ratio: 3 / 4; }
-    .portfolio-grid .ig-post:nth-child(6n+2) .ig-post-thumb { aspect-ratio: 4 / 5; }
-    .portfolio-grid .ig-post:nth-child(6n+3) .ig-post-thumb { aspect-ratio: 1 / 1; }
-    .portfolio-grid .ig-post:nth-child(6n+4) .ig-post-thumb { aspect-ratio: 2 / 3; }
-    .portfolio-grid .ig-post:nth-child(6n+5) .ig-post-thumb { aspect-ratio: 4 / 5; }
-    .portfolio-grid .ig-post:nth-child(6n+6) .ig-post-thumb { aspect-ratio: 3 / 4; }
-
-    .ig-post-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.16) 50%, transparent 74%);
-      opacity: 0; transition: opacity 0.35s; z-index: 2;
-    }
-    .ig-post:hover .ig-post-overlay { opacity: 1; }
-    .ig-post-body { position: absolute; bottom: 0; left: 0; right: 0; padding: 34px 30px 26px; z-index: 3; transform: translateY(14px); opacity: 0; transition: transform 0.4s var(--ease), opacity 0.4s var(--ease); }
-    .ig-post:hover .ig-post-body { transform: translateY(0); opacity: 1; }
-    .ig-post-tag { display: inline-block; margin-bottom: 10px; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-light); border: 1px solid rgba(184,151,90,0.5); border-radius: 2px; padding: 4px 11px; }
-    .ig-post-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; color: var(--white); line-height: 1.2; }
-    .ig-post-cue { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.6); transition: color 0.2s; }
-    .ig-post:hover .ig-post-cue { color: var(--gold-light); }
-
-    .ig-material-tag {
-      position: absolute; top: 14px; left: 14px; z-index: 3;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-      color: #1a1f24; background: linear-gradient(135deg, var(--aluminum-light), var(--aluminum));
-      padding: 6px 12px 6px 9px; border-radius: 4px;
-      display: flex; align-items: center; gap: 5px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-    }
-    .ig-material-tag svg { width: 11px; height: 11px; }
-
-    /* fade-in on view */
-    .ig-post.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
-    .ig-post.reveal.visible { opacity: 1; transform: translateY(0); }
-    @media (prefers-reduced-motion: reduce) { .ig-post.reveal, .ig-post.reveal.visible { opacity: 1; transform: none; transition: none; } }
-
-    /* =============================================
-       LIGHTBOX
-       ============================================= */
-    .lightbox {
-      display: none; position: fixed; inset: 0; z-index: 9999;
-      background: rgba(8,12,20,0.96); align-items: center; justify-content: center;
-      cursor: pointer; opacity: 0; transition: opacity 0.3s ease;
-      padding: 40px;
-    }
-    .lightbox.active { display: flex; opacity: 1; }
-    .lightbox-frame {
-      cursor: default;
-      animation: lightboxFade 0.3s ease;
-      border-radius: 6px; overflow: hidden;
-      box-shadow: 0 24px 90px rgba(0,0,0,0.6);
-      display: flex; align-items: center; justify-content: center;
-      max-width: 94vw; max-height: 86vh;
-    }
-    .lightbox-frame img {
-      display: block;
-      max-width: 94vw; max-height: 86vh;
-      width: auto; height: auto;
-      object-fit: contain;
-    }
-    @keyframes lightboxFade { from { transform: scale(0.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-    .lightbox-close { position: absolute; top: 24px; right: 32px; color: var(--white); font-size: 42px; font-weight: 300; cursor: pointer; transition: transform 0.3s, color 0.3s; z-index: 10; }
-    .lightbox-close:hover { transform: rotate(90deg); color: var(--gold-light); }
-    .lightbox-caption { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); color: var(--white); text-align: center; background: rgba(26,40,64,0.75); padding: 14px 30px; border-radius: 8px; backdrop-filter: blur(10px); max-width: 80%; border: 1px solid rgba(255,255,255,0.08); }
-    .lightbox-caption h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 300; margin-bottom: 4px; }
-    .lightbox-caption span { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-light); }
-    .lightbox-prev, .lightbox-next {
-      position: absolute; top: 50%; transform: translateY(-50%);
-      width: 50px; height: 50px; border-radius: 50%;
-      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16);
-      color: var(--white); font-size: 18px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      transition: all 0.25s; z-index: 10;
-    }
-    .lightbox-prev:hover, .lightbox-next:hover { background: var(--gold); border-color: var(--gold); transform: translateY(-50%) scale(1.06); }
-    .lightbox-prev { left: 18px; }
-    .lightbox-next { right: 18px; }
-
-    /* =============================================
-       PORTFOLIO CTA STRIP
-       ============================================= */
-    #portfolio-cta {
-      position: relative; overflow: hidden;
-      padding: clamp(56px,7vw,88px) clamp(20px,4vw,48px);
-      background:
-        radial-gradient(ellipse 900px 500px at 85% 10%, rgba(184,151,90,0.12), transparent 60%),
-        linear-gradient(155deg, #0d1015 0%, #12161d 45%, #171b22 100%);
-      text-align: center;
-      border-top: 1px solid rgba(199,206,212,0.14);
-    }
-    #portfolio-cta h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(32px,4vw,50px); color: var(--white); margin-bottom: 16px; }
-    #portfolio-cta h2 em { font-style: italic; color: var(--gold-light); }
-    #portfolio-cta p { font-size: 15px; line-height: 1.8; color: rgba(255,255,255,0.55); max-width: 480px; margin: 0 auto 34px; }
-
-    /* =============================================
-       FOOTER — matches homepage
+       FOOTER
        ============================================= */
     footer {
       position: relative;
-      background: linear-gradient(180deg, #080f1c 0%, #060b15 100%);
-      padding: 80px clamp(24px,5vw,64px) 36px;
+      background: linear-gradient(180deg, #111A27 0%, #111A27 100%);
+      padding: 80px clamp(24px, 5vw, 64px) 36px;
       overflow: hidden;
     }
+
     footer::before {
       content: '';
-      position: absolute; top: 0; left: 0; right: 0; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(184,151,90,0.55), transparent);
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(197, 164, 106, 0.55), transparent);
     }
-    footer::after {
-      content: 'VICARTE';
-      position: absolute; bottom: -6%; left: 50%; transform: translateX(-50%);
-      font-family: 'Cormorant Garamond', serif; font-weight: 600;
-      font-size: clamp(90px, 14vw, 220px); letter-spacing: 0.06em;
-      color: transparent; -webkit-text-stroke: 1px rgba(184,151,90,0.06);
-      white-space: nowrap; pointer-events: none; z-index: 0;
-    }
+
     .footer-top {
-      position: relative; z-index: 1;
-      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 56px;
-      margin-bottom: 56px; padding-bottom: 56px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 56px;
+      margin-bottom: 28px;
+      padding-bottom: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
+
     .footer-brand .fn {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 44px; font-weight: 600; letter-spacing: 4px; color: var(--white);
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      color: var(--white);
     }
+
     .footer-brand .fs {
-      font-size: 12px; letter-spacing: 5px; text-transform: uppercase;
-      color: var(--gold-light); display: block; margin-top: 6px;
+      font-size: 11px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      display: block;
+      margin-top: 6px;
     }
+
     .footer-brand p {
-      font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400;
-      font-size: 21px; line-height: 1.7; color: rgba(255,255,255,0.55);
-      margin-top: 22px; max-width: 300px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 19px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.55);
+      margin-top: 22px;
+      max-width: 300px;
     }
+
     .footer-col h5 {
       font-family: 'Inter', sans-serif;
-      font-size: 14px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--gold-light); margin-bottom: 22px;
-      display: flex; align-items: center; gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    .footer-col h5::before { content: ''; width: 22px; height: 1px; background: var(--gold); flex-shrink: 0; }
-    .footer-col ul { list-style: none; }
-    .footer-col ul li + li { margin-top: 15px; }
+
+    .footer-col h5::before {
+      content: '';
+      width: 22px;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li+li {
+      margin-top: 15px;
+    }
+
     .footer-col ul li a {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 21px; font-weight: 400; line-height: 1.4;
-      color: rgba(255,255,255,0.68); text-decoration: none;
-      position: relative; transition: color 0.25s, padding-left 0.25s;
+      font-size: 19px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.68);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.25s, padding-left 0.25s;
       display: inline-block;
     }
+
     .footer-col ul li a::before {
-      content: '›'; position: absolute; left: -16px; top: 0;
-      color: var(--gold-light); opacity: 0;
+      content: '›';
+      position: absolute;
+      left: -16px;
+      top: 0;
+      color: var(--gold-light);
+      opacity: 0;
       transition: opacity 0.25s, left 0.25s;
     }
-    .footer-col ul li a:hover { color: var(--gold-light); padding-left: 14px; }
-    .footer-col ul li a:hover::before { opacity: 1; left: -4px; }
 
-    .footer-socials { display: flex; gap: 12px; }
-    .footer-socials a {
-      width: 44px; height: 44px; border-radius: 50%;
-      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
-      color: rgba(255,255,255,0.6); font-size: 18px;
-      display: flex; align-items: center; justify-content: center;
-      text-decoration: none; transition: all 0.3s var(--ease);
+    .footer-col ul li a:hover {
+      color: var(--gold-light);
+      padding-left: 14px;
     }
+
+    .footer-col ul li a:hover::before {
+      opacity: 1;
+      left: -4px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 12px;
+    }
+
+    .footer-socials a {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.3s var(--ease);
+    }
+
     .footer-socials a:hover {
-      background: var(--gold); border-color: var(--gold); color: var(--white);
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--white);
       transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(184,151,90,0.35);
+      box-shadow: 0 8px 20px rgba(197, 164, 106, 0.35);
     }
 
     .footer-bottom {
-      position: relative; z-index: 1;
-      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
+
     .footer-bottom p {
       font-family: 'Inter', sans-serif;
-      font-size: 14px; letter-spacing: 0.02em; color: rgba(255,255,255,0.32);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      color: rgba(255, 255, 255, 0.32);
     }
 
     @media (max-width: 900px) {
-      .footer-top { grid-template-columns: 1fr 1fr; }
-      footer::after { display: none; }
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
     }
+
     @media (max-width: 640px) {
-      .footer-top { grid-template-columns: 1fr; gap: 40px; }
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
     }
 
     /* =============================================
-       ANIMATIONS
+       PAGE BASE + SHARED PIECES
        ============================================= */
-    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    :root { --text-2: #AEB5BF; }
+    body { color: var(--white); background: var(--navy); }
+    body.menu-open { overflow: hidden; }
+    :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+    h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 300; text-wrap: balance; }
+    h1 em, h2 em { color: var(--gold-light); }
+    .wrap { max-width: none; margin: 0 auto; padding: 0 clamp(20px, 3.2vw, 64px); }
+    .btn-gold { color: var(--navy); border-radius: 2px; min-height: 48px; justify-content: center; }
+    .cta { padding: clamp(64px, 9vw, 112px) 20px; text-align: center; border-top: 1px solid rgba(197,164,106,.22); background: var(--navy-mid); }
+    .cta h2 { max-width: 20ch; margin: 0 auto 28px; font-size: clamp(32px, 4vw, 52px); line-height: 1.15; }
+    @media (max-width: 1100px) { .nav-links { display: none; } .hamburger { display: flex; } }
+    @media (max-width: 640px) {
+      #navbar, #navbar.scrolled { height: 64px; } .nav-logo { font-size: 24px; }
+      footer { padding: 56px 24px 28px; } .footer-top { padding-bottom: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
 
     /* =============================================
-       MOBILE
+       FEATURED PROJECT HERO
        ============================================= */
-    @media (max-width: 640px) {
-      #navbar { height: 60px; }
-      .nav-links { display: none; }
-      .hamburger { display: flex; }
-      .mobile-fab { display: flex; }
-      .page-hero-title { font-size: clamp(34px, 10vw, 50px); }
+    .show { display: grid; grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); height: 100vh; height: 100svh; min-height: 620px; }
+    .show-panel { position: relative; display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 96px 3% 96px 31%; }
+    .show-copy { display: flex; flex-direction: column; align-items: flex-start; }
+    .show-peek { position: absolute; left: 0; top: 20%; width: 24%; height: 50%; padding: 0; overflow: hidden; border: 0; background: var(--navy-mid); cursor: pointer; }
+    .show-peek img { width: 100%; height: 100%; object-fit: cover; opacity: .65; transition: opacity .3s, transform .8s var(--ease); }
+    .show-peek:hover img, .show-peek:focus-visible img { opacity: 1; transform: scale(1.05); }
+    .show-kicker { max-width: 22ch; font: 400 13px/1.6 'Inter', sans-serif; color: var(--text-2); }
+    .show-cat { font-size: 13px; line-height: 1.6; color: var(--gold-light); }
+    .show h2 { margin: clamp(20px, 4vh, 44px) 0; font-size: clamp(36px, 4.2vw, 88px); line-height: 1.02; }
+    .show h2 span { display: block; }
+    .show-go { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border: 1px solid var(--gold); border-radius: 50%; font-size: 30px; line-height: 1; text-decoration: none; transition: background .3s, color .3s; }
+    .show-go:hover { background: var(--gold); color: var(--navy); }
+    .show-meta { align-self: flex-end; margin-top: clamp(8px, 3vh, 32px); margin-right: 8%; font-size: 13px; line-height: 1.6; }
+    .show-meta strong { display: block; margin-bottom: 6px; font-weight: 600; }
+    .show-meta span { color: var(--text-2); }
+    .show-foot { position: absolute; left: clamp(20px, 4vw, 48px); right: 5%; bottom: 28px; display: flex; justify-content: space-between; gap: 16px; font-size: 13px; }
+    .show-foot a { display: flex; align-items: center; gap: 16px; min-height: 44px; text-decoration: none; }
+    .show-foot a::after { content: ''; width: 48px; height: 1px; background: var(--gold); }
+    .show-foot button { min-height: 44px; background: none; border: 0; color: var(--text-2); font: inherit; cursor: pointer; }
+    .show-foot button:hover { color: var(--gold-light); }
+    .show-photo { position: relative; display: block; overflow: hidden; background: var(--navy-mid); }
+    .show-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: fadeIn .7s ease; transition: transform 1.2s ease; }
+    .show-photo:hover img { transform: scale(1.03); }
+    .show-photo:focus-visible { outline-offset: -6px; }
+    .pj-card.pre { opacity: 0; transform: translateY(24px); }
+    .pj-grid .pj-card { transition: opacity .7s ease, transform .7s ease; }
+    /* =============================================
+       FILTER BAR
+       ============================================= */
+    .filters { position: sticky; top: 68px; z-index: 50; background: rgba(17,26,39,.94); border-block: 1px solid rgba(197,164,106,.2); }
+    .filters .wrap { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; }
+    .filters button { flex: none; min-height: 56px; padding: 0 2px; background: none; border: 0; border-bottom: 2px solid transparent; font: 600 11px 'Inter', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--text-2); cursor: pointer; }
+    .filters button:hover { color: var(--white); }
+    .filters button[aria-pressed="true"] { color: var(--gold-light); border-bottom-color: var(--gold); }
+    .filters button:focus-visible { outline-offset: -4px; }
+    /* =============================================
+       PROJECT CARDS — same as projects.css
+       ============================================= */
+    /* Project cards and grids, shared by index, portfolio and project pages */
+    .pj-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); }
+    .pj-card { position: relative; display: block; overflow: hidden; grid-column: span 4; aspect-ratio: 4 / 5; background: #192536; color: #F5F2EC; text-decoration: none; border-radius: 2px; }
+    .pj-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+    .pj-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(17,26,39,.92), rgba(17,26,39,.35) 40%, transparent 65%); transition: background-color .4s; }
+    .pj-info { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(18px, 2vw, 32px); }
+    .pj-cat { margin-bottom: 8px; font: 600 11px/1.4 'Inter', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #D8BB86; }
+    .pj-title { font: 400 clamp(22px, 2vw, 30px)/1.15 'Cormorant Garamond', serif; }
+    .pj-desc { margin-top: 8px; max-width: 46ch; font: 300 14px/1.6 'Inter', sans-serif; color: #AEB5BF; }
+    .pj-cue { margin-top: 12px; font: 600 11px/1.4 'Inter', sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+    .pj-cue span { display: inline-block; margin-left: 6px; transition: transform .35s ease; }
+    .pj-card:hover img, .pj-card:focus-visible img { transform: scale(1.04); }
+    .pj-card:hover::after, .pj-card:focus-visible::after { background-color: rgba(17,26,39,.2); }
+    .pj-card:hover .pj-cue span, .pj-card:focus-visible .pj-cue span { transform: translateX(6px); }
+    .pj-card:focus-visible { outline: 2px solid #D8BB86; outline-offset: 3px; }
 
-      /* --- Filter bar: horizontal swipe strip instead of wrapping pills --- */
-      .filter-row {
-        flex-wrap: nowrap;
-        justify-content: flex-start;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scroll-snap-type: x proximity;
-        gap: 4px;
-        padding: 0 16px;
-        scrollbar-width: none;
-      }
-      .filter-row::-webkit-scrollbar { display: none; }
-      .filter-btn {
-        scroll-snap-align: start;
-        padding: 16px 14px 14px;
-        font-size: 10px;
-      }
+    /* rows: each row of the editorial grid shares one height */
+    .pj-card.w8, .pj-card.w8 ~ .pj-card.row-a { aspect-ratio: auto; height: clamp(360px, 40vw, 880px); }
+    .pj-card.row-a { aspect-ratio: auto; height: clamp(360px, 40vw, 880px); }
+    .pj-card.w6 { grid-column: span 6; aspect-ratio: 4 / 3; }
+    .pj-card.w8 { grid-column: span 8; }
+    .pj-card.w12 { grid-column: span 12; aspect-ratio: 21 / 9; }
+    .pj-card.w8 .pj-title, .pj-card.w12 .pj-title, .pj-card.lead .pj-title { font-size: clamp(28px, 3.4vw, 50px); font-weight: 300; }
+    .pj-card.lead { grid-column: span 8; grid-row: span 2; aspect-ratio: auto; height: 100%; }
+    .pj-card.side { grid-column: span 4; aspect-ratio: 4 / 3; }
 
-      /* --- Gallery cards: always-visible caption (no hover on touch), tamer heights --- */
-      .portfolio-grid { column-gap: 10px; }
-      .ig-post { margin-bottom: 10px; }
-      .portfolio-grid .ig-post:nth-child(6n+1) .ig-post-thumb,
-      .portfolio-grid .ig-post:nth-child(6n+3) .ig-post-thumb,
-      .portfolio-grid .ig-post:nth-child(6n+6) .ig-post-thumb { aspect-ratio: 4 / 5; }
-      .portfolio-grid .ig-post:nth-child(6n+2) .ig-post-thumb,
-      .portfolio-grid .ig-post:nth-child(6n+5) .ig-post-thumb { aspect-ratio: 4 / 5; }
-      .portfolio-grid .ig-post:nth-child(6n+4) .ig-post-thumb { aspect-ratio: 3 / 4; }
-
-      .ig-post-overlay { opacity: 1; background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 55%, transparent 78%); }
-      .ig-post-body { transform: translateY(0); opacity: 1; padding: 22px 16px 16px; }
-      .ig-post-title { font-size: 20px; }
-      .ig-post-tag { font-size: 9px; padding: 3px 9px; margin-bottom: 6px; }
-      .ig-post-cue { display: none; }
-      .ig-post:hover .ig-post-thumb img,
-      .ig-post:hover { transform: none; box-shadow: 0 4px 24px rgba(0,0,0,0.24); }
-      .ig-post:active { transform: scale(0.98); transition: transform 0.15s; }
-      .ig-material-tag { font-size: 9px; padding: 5px 10px 5px 8px; top: 10px; left: 10px; }
-      .ig-post-frame { inset: 8px; }
-
-      .gallery-heading { flex-direction: column; align-items: flex-start; gap: 8px; }
-
-      /* --- Lightbox: larger tap targets, tighter spacing --- */
-      .lightbox-close { top: 18px; right: 22px; font-size: 34px; padding: 8px; }
-      .lightbox-prev, .lightbox-next { width: 46px; height: 46px; font-size: 16px; }
-      .lightbox-prev { left: 10px; }
-      .lightbox-next { right: 10px; }
-      .lightbox-caption { bottom: 30px; padding: 12px 20px; max-width: 88%; }
-      .lightbox-caption h3 { font-size: 19px; }
-      .lightbox { padding: 12px; }
-      .lightbox-frame img { max-width: 94vw; max-height: 76vh; }
+    /* reveal extra information on hover where hovering exists */
+    @media (hover: hover) {
+      .pj-desc, .pj-cue { max-height: 0; margin-top: 0; opacity: 0; overflow: hidden; transition: max-height .4s ease, opacity .3s, margin-top .4s; }
+      .pj-card:hover .pj-desc, .pj-card:focus-visible .pj-desc { max-height: 5em; margin-top: 8px; opacity: 1; }
+      .pj-card:hover .pj-cue, .pj-card:focus-visible .pj-cue { max-height: 2em; margin-top: 12px; opacity: 1; }
     }
+    @media (max-width: 900px) {
+      .pj-card, .pj-card.w6, .pj-card.row-a, .pj-card.side { grid-column: span 6; aspect-ratio: 4 / 5; height: auto; }
+      .pj-card.lead, .pj-card.w8, .pj-card.w12 { grid-column: span 12; grid-row: auto; aspect-ratio: 4 / 3; height: auto; }
+    }
+    @media (max-width: 640px) {
+      .pj-grid .pj-card { grid-column: span 12; aspect-ratio: 4 / 5; height: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) { .pj-card img, .pj-cue span { transition: none; } .pj-card:hover img { transform: none; } }
 
-    /* Slightly larger phones / small tablets: keep two columns but ease spacing */
-    @media (min-width: 641px) and (max-width: 900px) {
-      .filter-row { gap: 2px; }
-      .filter-btn { padding: 18px 14px 15px; font-size: 10px; }
+    /* =============================================
+       PROJECT GRID
+       ============================================= */
+    .results { padding-top: 28px; padding-bottom: 96px; scroll-margin-top: 130px; }
+    .count { margin-bottom: 24px; font-size: 13px; color: var(--text-2); }
+    .pj-grid { animation: fadeIn .45s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } }
+    .empty { padding: 80px 0; text-align: center; color: var(--text-2); }
+    .empty button { margin-top: 20px; border: 0; cursor: pointer; }
+    @media (max-width: 900px) {
+      .show { display: flex; flex-direction: column-reverse; justify-content: flex-end; height: auto; min-height: 0; }
+      .show-photo { height: 56vh; height: 56svh; min-height: 340px; flex: none; }
+      .show-panel { padding: 32px 20px 16px; }
+      .show-peek { left: auto; right: 0; top: 24px; width: 26%; height: 92px; }
+      .show-kicker, .show-cat { max-width: 62%; }
+      .show h2 { margin: 48px 0 24px; font-size: clamp(36px, 10vw, 64px); }
+      .show-meta { position: absolute; right: 20px; bottom: 92px; margin: 0; text-align: right; }
+      .show-foot { position: static; margin-top: 28px; }
+    }
+    @media (max-width: 640px) { .filters { top: 64px; } .filters .wrap { gap: 22px; } }
+
+    /* =============================================
+       PHOTO ZOOM
+       ============================================= */
+    .pj-card, .show-photo { cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+    body.zoom-open { overflow: hidden; }
+    .zoom { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; padding: 0; border: 0; overflow: hidden; background: #0a101a; color: var(--white); }
+    .zoom[open] { display: flex; flex-direction: column; animation: fadeIn .3s ease; }
+    .zoom::backdrop { background: #0a101a; }
+    .zoom-stage { flex: 1; min-height: 0; display: flex; overflow: auto; overscroll-behavior: contain; }
+    .zoom-stage img { margin: auto; width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; }
+    .zoom-stage.zoomed img { max-width: none; flex: none; width: 250%; height: auto; min-height: 100%; object-fit: cover; cursor: zoom-out; }
+    .zoom-bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); }
+    .zoom-bar p { flex: 1; min-width: 0; font: 400 20px/1.25 'Cormorant Garamond', serif; }
+    .zoom-bar a { display: inline-block; font: 600 11px/2 'Inter', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-light); }
+    .zoom button { flex: none; width: 48px; height: 48px; border: 1px solid rgba(197,164,106,.4); border-radius: 50%; background: rgba(17,26,39,.8); color: var(--white); font-size: 22px; cursor: pointer; }
+    .zoom .zoom-close { position: absolute; z-index: 1; top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; }
+
+    /* =============================================
+       PHONE LAYOUT
+       ============================================= */
+    /* tablets and phones: card height always follows its shape */
+    @media (max-width: 900px) {
+      .pj-grid .pj-card { grid-column: span 6; aspect-ratio: 3 / 4; height: auto !important; }
+      .pj-grid .pj-card:nth-child(3n+1), .pj-grid .pj-card:last-child:nth-child(3n+2) { grid-column: span 12; aspect-ratio: 4 / 5; }
+    }
+    @media (max-width: 640px) {
+      .show { height: 100vh; height: 100svh; min-height: 620px; }
+      .show-photo { flex: 1; height: auto; min-height: 260px; }
+      .show-panel { flex: none; padding-bottom: 8px; }
+      .results { padding-top: 20px; padding-bottom: 56px; }
+      .results.wrap { padding-left: 8px; padding-right: 8px; }
+      .count { padding-left: 8px; }
+      .pj-grid { gap: 8px; }
+      .pj-grid .pj-info { padding: 12px; }
+      .pj-grid .pj-cat { font-size: 9px; letter-spacing: .14em; margin-bottom: 4px; }
+      .pj-grid .pj-title { font-size: 17px; }
+      .pj-grid .pj-cue { display: none; }
+      .pj-grid .pj-card:nth-child(3n+1) .pj-title { font-size: 26px; }
+      .cta .btn-gold { width: 100%; }
     }
   </style>
 </head>
 <body>
 
-<div class="scroll-progress" id="scrollProgress"></div>
-
+<a class="skip-link" href="#main">Skip to content</a>
 <!-- =============================================
-     NAVIGATION — matches homepage
+     NAVIGATION
      ============================================= -->
-<nav id="navbar">
-  <div class="navbar-shade"></div>
-  <a href="/" class="nav-logo">VICARTE <small>INTERIOR CONCEPTS</small></a>
-  <ul class="nav-links">
-    <li><a href="/">Home</a></li>
-    <li><a href="/about.html">About Us</a></li>
-    <li class="nav-dropdown">
-      <a href="/services.html">Services</a>
-      <div class="dropdown-panel">
-        <a href="/services.html#kitchen-design">Kitchen Design</a>
-        <a href="/services.html#custom-cabinetries">Custom Cabinetries</a>
-        <a href="/services.html#interior-concept">Interior Concept</a>
-        <a href="/services.html#visualization">3D Visualization</a>
-      </div>
-    </li>
-    <li class="nav-dropdown">
-      <a href="/portfolio.html" class="current">Projects</a>
-      <div class="dropdown-panel">
-        <a href="/portfolio.html?filter=kitchen">Kitchen</a>
-        <a href="/portfolio.html?filter=cabinet">Cabinetry</a>
-        <a href="/portfolio.html?filter=interior">Interior</a>
-        <a href="/portfolio.html?filter=aluminum">Aluminum</a>
-      </div>
-    </li>
-    <li><a href="/#contact" class="nav-cta-btn">Contact Us</a></li>
-  </ul>
-  <button class="hamburger" id="hamburger" aria-label="Open menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
+  <nav id="navbar" aria-label="Main">
+    <div class="navbar-shade"></div>
+    <a href="/" class="nav-logo">VICARTE <small>INTERIOR CONCEPTS</small></a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/about.html">About Us</a></li>
+      <li class="nav-dropdown">
+        <a href="/services.html">Services</a>
+        <div class="dropdown-panel">
+          <a href="/services.html#kitchen-design">Kitchen Design</a>
+          <a href="/services.html#custom-cabinetries">Custom Cabinetries</a>
+          <a href="/services.html#interior-concept">Interior Concept</a>
+          <a href="/services.html#visualization">3D Visualization</a>
+        </div>
+      </li>
+      <li class="nav-dropdown">
+        <a href="/portfolio.html" aria-current="page">Projects</a>
+        <div class="dropdown-panel">
+          <a href="/portfolio.html?filter=kitchen">Kitchen</a>
+          <a href="/portfolio.html?filter=cabinet">Cabinetry</a>
+          <a href="/portfolio.html?filter=interior">Interior</a>
+          <a href="/portfolio.html?filter=aluminum">Aluminum</a>
+        </div>
+      </li>
+      <li><a href="/#contact" class="nav-cta-btn">Contact Us</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileOverlay">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
 
-<div class="mobile-overlay" id="mobileOverlay">
-  <button class="mob-close" id="mobClose">✕</button>
-  <a href="/" onclick="closeMob()">Home</a>
-  <a href="/services.html" onclick="closeMob()">Services</a>
-  <a href="/about.html" onclick="closeMob()">About Us</a>
-  <a href="/portfolio.html" onclick="closeMob()">Portfolio</a>
-  <a href="/#contact" onclick="closeMob()">Contact Us</a>
-</div>
-
-<!-- Floating menu button — mobile only, appears once past the hero -->
-<button class="mobile-fab" id="mobileFab" aria-label="Open menu">
-  <span></span><span></span><span></span>
-</button>
-
-
-<!-- =============================================
-     PAGE HERO — matches services.html format
-     ============================================= -->
-<section id="page-hero">
-  <div class="page-hero-content">
-    <p class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><span class="current">Portfolio</span></p>
-    <h1 class="page-hero-title">Spaces We've <em>Brought to Life</em></h1>
-    <p class="page-hero-sub"><span class="quote-mark">&ldquo;</span>A curated record of kitchens, cabinetry, aluminum systems, and interiors — delivered for discerning homeowners across Cebu and Metro Manila.<span class="quote-mark">&rdquo;</span></p>
+  <div class="mobile-overlay" id="mobileOverlay" role="dialog" aria-modal="true" aria-label="Site menu">
+    <button class="mob-close" id="mobClose" aria-label="Close menu">✕</button>
+    <a href="/" onclick="closeMob()">Home</a>
+    <a href="/about.html" onclick="closeMob()">About Us</a>
+    <a href="/services.html" onclick="closeMob()">Services</a>
+    <a href="/portfolio.html" onclick="closeMob()">Projects</a>
+    <a href="/#contact" onclick="closeMob()">Contact Us</a>
   </div>
-</section>
 
+
+  <main id="main">
+<!-- =============================================
+     FEATURED PROJECT HERO
+     ============================================= -->
+  <header class="show">
+    <div class="show-panel">
+      <button type="button" class="show-peek" id="peek"></button>
+      <div class="show-copy">
+        <h1 class="show-kicker">Spaces We've Brought to Life</h1>
+        <p class="show-cat" id="showCat"></p>
+        <h2 id="showTitle" aria-live="polite"></h2>
+        <a class="show-go" id="showGo" href="/portfolio.html"><span aria-hidden="true">&rsaquo;</span></a>
+        <div class="show-meta"><strong>Showrooms</strong><span>Cebu City<br>Quezon City</span></div>
+      </div>
+      <div class="show-foot">
+        <a href="#results">Collections</a>
+        <button type="button" id="similar">Similar projects</button>
+      </div>
+    </div>
+    <a class="show-photo" id="feature" href="/portfolio.html"></a>
+  </header>
 
 <!-- =============================================
      FILTER BAR
      ============================================= -->
-<div id="filter-bar">
-  <div class="filter-row">
-    <button class="filter-btn active" data-filter="all">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-      All
-    </button>
-    <button class="filter-btn" data-filter="aluminum">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-      Aluminum <span class="tab-badge">Featured</span>
-    </button>
-    <button class="filter-btn" data-filter="kitchen">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3h16v18H4z"/><path d="M4 10h16M9 10v11"/></svg>
-      Kitchen
-    </button>
-    <button class="filter-btn" data-filter="cabinet">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><path d="M12 3v18M3 9h18M3 15h18"/></svg>
-      Cabinetry
-    </button>
-    <button class="filter-btn" data-filter="interior">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
-      Interior
-    </button>
+  <div class="filters"><div class="wrap" id="filters" role="group" aria-label="Filter projects by category"></div></div>
+
+<!-- =============================================
+     PROJECT GRID
+     ============================================= -->
+  <section class="results wrap" id="results" aria-label="Projects">
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="pj-grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <p>No projects in this category yet.</p>
+      <button type="button" class="btn-gold" id="showAll">Show all projects</button>
+    </div>
+  </section>
+
+<!-- =============================================
+     CTA
+     ============================================= -->
+  <section class="cta">
+    <h2>Have a Space in <em>Mind?</em></h2>
+    <a href="/#contact" class="btn-gold">Start Your Project</a>
+  </section>
+</main>
+
+<dialog class="zoom" id="zoom" aria-label="Project photo">
+  <button type="button" class="zoom-close" id="zoomClose" aria-label="Close photo">✕</button>
+  <div class="zoom-stage" id="zoomStage"><img id="zoomImg" alt=""></div>
+  <div class="zoom-bar">
+    <button type="button" id="zoomPrev" aria-label="Previous photo">&lsaquo;</button>
+    <p><span id="zoomTitle"></span><br><a id="zoomLink" href="/portfolio.html">View Project &rarr;</a></p>
+    <button type="button" id="zoomNext" aria-label="Next photo">&rsaquo;</button>
   </div>
-</div>
-
-
-<!-- =============================================
-     GALLERY
-     ============================================= -->
-<section id="gallery">
-  <div class="gallery-wrap">
-
-    <div class="gallery-heading">
-      <h2>Selected <em>Works</em></h2>
-      <p class="gallery-count" id="galleryCount"></p>
-    </div>
-
-    <div class="portfolio-grid" id="portfolioGrid">
-
-      <!-- ALUMINUM -->
-      <div class="ig-post" data-cat="aluminum" data-title="Aluminum Carcass Kitchen" data-category="Aluminum Systems" data-likes="187" onclick="openLightbox(this)">
-        <div class="ig-post-thumb"><img src="/images/aluminum1.jpg" alt="Aluminum Carcass Kitchen"></div>
-        <div class="ig-material-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Aluminum</div>
-        <div class="ig-post-frame"></div>
-        <div class="ig-post-overlay"></div>
-        <div class="ig-post-body">
-          <span class="ig-post-tag">Aluminum Systems</span>
-          <h3 class="ig-post-title">Aluminum Carcass Kitchen</h3>
-          <div class="ig-post-cue">View Project</div>
-        </div>
-      </div>
-
-      <div class="ig-post" data-cat="aluminum" data-title="Aluminum Modular Kitchen" data-category="Aluminum Systems" data-likes="142" onclick="openLightbox(this)">
-        <div class="ig-post-thumb"><img src="/images/aluminum12.jpg" alt="Aluminum Modular Kitchen"></div>
-        <div class="ig-material-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Aluminum</div>
-        <div class="ig-post-frame"></div>
-        <div class="ig-post-overlay"></div>
-        <div class="ig-post-body">
-          <span class="ig-post-tag">Aluminum Systems</span>
-          <h3 class="ig-post-title">Aluminum Modular Kitchen</h3>
-          <div class="ig-post-cue">View Project</div>
-        </div>
-      </div>
-
-      <div class="ig-post" data-cat="aluminum" data-title="Aluminum Kitchen Pantry Frames" data-category="Aluminum Systems" data-likes="165" onclick="openLightbox(this)">
-        <div class="ig-post-thumb"><img src="/images/aluminum3.jpg" alt="Aluminum Kitchen Pantry Frames"></div>
-        <div class="ig-material-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Aluminum</div>
-        <div class="ig-post-frame"></div>
-        <div class="ig-post-overlay"></div>
-        <div class="ig-post-body">
-          <span class="ig-post-tag">Aluminum Systems</span>
-          <h3 class="ig-post-title">Aluminum Kitchen Pantry Frames</h3>
-          <div class="ig-post-cue">View Project</div>
-        </div>
-      </div>
-
-      <div class="ig-post" data-cat="aluminum" data-title="Imported Aluminum Doors" data-category="Aluminum Systems" data-likes="165" onclick="openLightbox(this)">
-        <div class="ig-post-thumb"><img src="/images/aluminum8.jpg" alt="Imported Aluminum Doors"></div>
-        <div class="ig-material-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Aluminum</div>
-        <div class="ig-post-frame"></div>
-        <div class="ig-post-overlay"></div>
-        <div class="ig-post-body">
-          <span class="ig-post-tag">Aluminum Systems</span>
-          <h3 class="ig-post-title">Imported Aluminum Doors</h3>
-          <div class="ig-post-cue">View Project</div>
-        </div>
-      </div>
-
-
-      
-      <!-- KITCHEN -->
-      <div class="ig-post" data-cat="kitchen" data-title="Modern Kitchen" data-category="Kitchen Design" data-likes="128" onclick="openLightbox(this)">
-        <div class="ig-post-thumb"><img src="/images/services6.jpg" alt="Modern Kitchen"></div>
-        <div class="ig-post-frame"></div>
-        <div class="ig-post-overlay"></div>
-        <div class="ig-post-body">
-          <span class="ig-post-tag">Kitchen Design</span>
-          <h3 class="ig-post-title">Modern Kitchen</h3>
-          <div class="ig-post-cue">View Project</div>
-        </div>
-      </div>
-
-      <div class="ig-post" data-cat="kitchen" data-title="Luxury Kitchen" data-category="Kitchen Design" data-likes="203" onclick="openLightbox(this)">
-        <div class="ig-post-thumb"><img src="/images/horizontal5.jpg" alt="Luxury Kitchen"></div>
-        <div class="ig-post-frame"></div>
-        <div class="ig-post-overlay"></div>
-        <div class="ig-post-body">
-          <span class="ig-post-tag">Kitchen Design</span>
-          <h3 class="ig-post-title">Luxury Kitchen</h3>
-          <div class="ig-post-cue">View Project</div>
-        </div>
-      </div>
-
-      <div class="ig-post" data-cat="kitchen" data-title="Classic Shaker-style With PVC Door" data-category="Kitchen Design" data-likes="96" onclick="openLightbox(this)">
-        <div class="ig-post-thumb"><img src="/images/kitchen10.jpg" alt="Classic Shaker-style With PVC Door"></div>
-        <div class="ig-post-frame"></div>
-        <div class="ig-post-overlay"></div>
-        <div class="ig-post-body">
-          <span class="ig-post-tag">Kitchen Design</span>
-          <h3 class="ig-post-title">Classic Shaker-style With PVC Door</h3>
-          <div class="ig-post-cue">View Project</div>
-        </div>
-      </div>
-
-      <div class="ig-post" data-cat="kitchen" data-title="Modern Contemporary Kitchen" data-category="Kitchen Design" data-likes="151" onclick="openLightbox(this)">
-        <div class="ig-post-thumb"><img src="/images/kitchen6.jpg" alt="Modern Contemporary Kitchen"></div>
-        <div class="ig-post-frame"></div>
-        <div class="ig-post-overlay"></div>
-        <div class="ig-post-body">
-          <span class="ig-post-tag">Kitchen Design</span>
-          <h3 class="ig-post-title">Modern Contemporary Kitchen </h3>
-          <div class="ig-post-cue">View Project</div>
-        </div>
-      </div>
-
-      <div class="ig-post" data-cat="kitchen" data-title="High Gloss Marble Kitchen" data-category="Kitchen Design" data-likes="151" onclick="openLightbox(this)">
-        <div class="ig-post-thumb"><img src="/images/kitchen11.jpg" alt="High Gloss Marble Kitchen"></div>
-        <div class="ig-post-frame"></div>
-        <div class="ig-post-overlay"></div>
-        <div class="ig-post-body">
-          <span class="ig-post-tag">Kitchen Design</span>
-          <h3 class="ig-post-title">High Gloss Marble Kitchen   </h3>
-          <div class="ig-post-cue">View Project</div>
-        </div>
-      </div>
-
-      <div class="ig-post" data-cat="kitchen" data-title="PVC Vacuum Laminated Kitchen" data-category="Kitchen Design" data-likes="174" onclick="openLightbox(this)">
-        <div class="ig-post-thumb"><img src="/images/services2.jpg" alt="PVC Vacuum Laminated Kitchen"></div>
-        <div class="ig-post-frame"></div>
-        <div class="ig-post-overlay"></div>
-        <div class="ig-post-body">
-          <span class="ig-post-tag">Kitchen Design</span>
-          <h3 class="ig-post-title">PVC Vacuum Laminated Kitchen  </h3>
-          <div class="ig-post-cue">View Project</div>
-        </div>
-      </div>
-
-      <!-- CABINETRY -->
-      <div class="ig-post" data-cat="cabinet" data-title="Wooden Cabinets" data-category="Custom Cabinetry" data-likes="88" onclick="openLightbox(this)">
-        <div class="ig-post-thumb"><img src="/images/cabinet1.jpg" alt="Wooden Cabinets"></div>
-        <div class="ig-post-frame"></div>
-        <div class="ig-post-overlay"></div>
-        <div class="ig-post-body">
-          <span class="ig-post-tag">Custom Cabinetry</span>
-          <h3 class="ig-post-title">Wooden Cabinets</h3>
-          <div class="ig-post-cue">View Project</div>
-        </div>
-      </div>
-
-      <div class="ig-post" data-cat="cabinet" data-title="Modern Cabinets" data-category="Custom Cabinetry" data-likes="112" onclick="openLightbox(this)">
-        <div class="ig-post-thumb"><img src="/images/cabinet2.jpg" alt="Modern Cabinets"></div>
-        <div class="ig-post-frame"></div>
-        <div class="ig-post-overlay"></div>
-        <div class="ig-post-body">
-          <span class="ig-post-tag">Custom Cabinetry</span>
-          <h3 class="ig-post-title">Modern Cabinets</h3>
-          <div class="ig-post-cue">View Project</div>
-        </div>
-      </div>
-
-      <div class="ig-post" data-cat="cabinet" data-title="PVC & Melamine Laminated Marine Cabinets" data-category="Custom Cabinetry" data-likes="134" onclick="openLightbox(this)">
-        <div class="ig-post-thumb"><img src="/images/cabinet13.jpg" alt="PVC & Melamine Laminated Marine Cabinets"></div>
-        <div class="ig-post-frame"></div>
-        <div class="ig-post-overlay"></div>
-        <div class="ig-post-body">
-          <span class="ig-post-tag">Custom Cabinetry</span>
-          <h3 class="ig-post-title">PVC & Melamine Laminated Marine Cabinets</h3>
-          <div class="ig-post-cue">View Project</div>
-        </div>
-      </div>
-
-      <div class="ig-post" data-cat="cabinet" data-title="Japanese-Scandinavian Closet System" data-category="Custom Cabinetry" data-likes="99" onclick="openLightbox(this)">
-        <div class="ig-post-thumb"><img src="/images/cabinet8.jpg" alt="Japanese-Scandinavian Closet System"></div>
-        <div class="ig-post-frame"></div>
-        <div class="ig-post-overlay"></div>
-        <div class="ig-post-body">
-          <span class="ig-post-tag">Custom Cabinetry</span>
-          <h3 class="ig-post-title">Japanese-Scandinavian Closet System</h3>
-          <div class="ig-post-cue">View Project</div>
-        </div>
-      </div>
-
-      <div class="ig-post" data-cat="cabinet" data-title="Walnut Closet & Dressing Nook" data-category="Custom Cabinetry" data-likes="167" onclick="openLightbox(this)">
-        <div class="ig-post-thumb"><img src="/images/services1.jpg" alt="Walnut Closet & Dressing Nook"></div>
-        <div class="ig-post-frame"></div>
-        <div class="ig-post-overlay"></div>
-        <div class="ig-post-body">
-          <span class="ig-post-tag">Custom Cabinetry</span>
-          <h3 class="ig-post-title">Walnut Closet & Dressing Nook</h3>
-          <div class="ig-post-cue">View Project</div>
-        </div>
-      </div>
-
-      <!-- INTERIOR -->
-      <div class="ig-post" data-cat="interior" data-title="Walnut Media Wall" data-category="Interior Design" data-likes="190" onclick="openLightbox(this)">
-        <div class="ig-post-thumb"><img src="/images/interior2.jpg" alt="Walnut Media Wall"></div>
-        <div class="ig-post-frame"></div>
-        <div class="ig-post-overlay"></div>
-        <div class="ig-post-body">
-          <span class="ig-post-tag">Interior Design</span>
-          <h3 class="ig-post-title">Walnut Media Wall  </h3>
-          <div class="ig-post-cue">View Project</div>
-        </div>
-      </div>
-
-      <div class="ig-post" data-cat="interior" data-title="Commercial Marble Lobby Area" data-category="Interior Design" data-likes="190" onclick="openLightbox(this)">
-        <div class="ig-post-thumb"><img src="/images/interior6.jpg" alt="Commercial Marble Lobby Area"></div>
-        <div class="ig-post-frame"></div>
-        <div class="ig-post-overlay"></div>
-        <div class="ig-post-body">
-          <span class="ig-post-tag">Interior Design</span>
-          <h3 class="ig-post-title">Commercial Marble Lobby Area</h3>
-          <div class="ig-post-cue">View Project</div>
-        </div>
-      </div>
-
-    </div>
-  </div>  
-</section>
-
+</dialog>
 
 <!-- =============================================
-     CTA STRIP
-     ============================================= -->
-<section id="portfolio-cta">
-  <h2>Have a Space in <em>Mind?</em></h2>
-  <p>Every project starts with a conversation. Tell us about your kitchen, cabinetry, or interior — we'll bring it to life.</p>
-  <a href="/#contact" class="btn-gold">Start Your Project &rarr;</a>
-</section>
-
-
-<!-- =============================================
-     FOOTER — matches homepage exactly
+     FOOTER
      ============================================= -->
 <footer>
-  <div class="footer-top">
-    <div class="footer-brand">
-      <div class="fn">VICARTE</div>
-      <small class="fs">Interior Concepts</small>
-      <p>Bespoke kitchens, custom cabinetries, and interior design for discerning homeowners in Cebu since 2013.</p>
-    </div>
-    <div class="footer-col">
-      <h5>Services</h5>
-      <ul>
-        <li><a href="/services.html#kitchen-design">Kitchen Design</a></li>
-        <li><a href="/services.html#custom-cabinetries">Custom Cabinetries</a></li>
-        <li><a href="/services.html#interior-concept">Interior Concept</a></li>
-        <li><a href="/services.html#visualization">3D Visualization</a></li>
-        <li><a href="/portfolio.html?filter=aluminum">Aluminum Systems</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h5>Follow Us</h5>
-      <div class="footer-socials" style="margin-top: 4px;">
-        <a href="https://www.facebook.com/vicartekitchencebu" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="https://www.instagram.com/vicarte.kitchen/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="#" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="fn">VICARTE</div>
+        <small class="fs">Interior Concepts</small>
+        <p>Bespoke kitchens, custom cabinetries, and interior design for discerning homeowners in Cebu since 2013.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="/services.html#kitchen-design">Kitchen Design</a></li>
+          <li><a href="/services.html#custom-cabinetries">Custom Cabinetries</a></li>
+          <li><a href="/services.html#interior-concept">Interior Concept</a></li>
+          <li><a href="/services.html#visualization">3D Visualization</a></li>
+          <li><a href="/portfolio.html?filter=aluminum">Aluminum Systems</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Follow Us</h5>
+        <div class="footer-socials" style="margin-top: 4px;">
+          <a href="https://www.facebook.com/vicartekitchencebu" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i
+              class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/vicarte.kitchen/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i
+              class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Showrooms</h5>
+        <ul>
+          <li><a
+              href="https://www.bing.com/maps/search?v=2&pc=FACEBK&mid=8100&mkt=en-US&FORM=FBKPL1&q=Vicarte+Kitchen+is+Located+at+TAA+Arcade+Building%2C+F.+Cabahug+St%2C+Kasambagan%2C+%2C+Cebu+City%2C+Philippines%2C+6000&cp=10.324975%7E123.915250&lvl=17.4&style=r"
+              target="_blank" rel="noopener noreferrer">TAA Center, Mabolo, Cebu</a></li>
+          <li><a
+              href="https://www.bing.com/maps/search?v=2&pc=FACEBK&mid=8100&mkt=en-US&FORM=FBKPL1&style=r&q=Centris+walk%2C+Eton%2C+Quezon+City%2C+Philippines&secq=Eton+Centris+centris+walk+eton&sece=ypid%3AYN8144x15976936891469833487&cp=14.641938%7E121.040142&lvl=19.7"
+              target="_blank" rel="noopener noreferrer">Centris Station, Quezon City, Manila</a></li>
+          <li><a href="tel:09916639532">(099) 16639532</a></li>
+          <li><a href="mailto:vicarteinterior2@gmail.com">vicarteinterior2@gmail.com</a></li>
+          <li><a href="mailto:vicartemnl@gmail.com">vicartemnl@gmail.com</a></li>
+        </ul>
       </div>
     </div>
-    <div class="footer-col">
-      <h5>Showrooms</h5>
-      <ul>
-        <li><a href="https://www.bing.com/maps/search?v=2&pc=FACEBK&mid=8100&mkt=en-US&FORM=FBKPL1&q=Vicarte+Kitchen+is+Located+at+TAA+Arcade+Building%2C+F.+Cabahug+St%2C+Kasambagan%2C+%2C+Cebu+City%2C+Philippines%2C+6000&cp=10.324975%7E123.915250&lvl=17.4&style=r" target="_blank">TAA Center, Mabolo</a></li>
-        <li><a href="https://www.bing.com/maps/search?v=2&pc=FACEBK&mid=8100&mkt=en-US&FORM=FBKPL1&style=r&q=Centris+walk%2C+Eton%2C+Quezon+City%2C+Philippines&secq=Eton+Centris+centris+walk+eton&sece=ypid%3AYN8144x15976936891469833487&cp=14.641938%7E121.040142&lvl=19.7" target="_blank">Centris Station, Quezon City</a></li>
-        <li><a href="tel:03244654207">(032) 4654207</a></li>
-        <li><a href="mailto:vicarteinterior2@gmail.com">vicarteinterior2@gmail.com</a></li>
-        <li><a href="mailto:vicartemnl@gmail.com">vicartemnl@gmail.com</a></li>
-      </ul>
+    <div class="footer-bottom">
+      <p>&copy; 2013. Vicarte Interior Concept. All rights reserved.</p>
     </div>
-  </div>
-  <div class="footer-bottom">
-    <p>&copy; 2013. Vicarte Interior Concept. All rights reserved.</p>
-  </div>
-</footer>
+  </footer>
 
+  <!-- PROJECT DATA — keep in step with projects.js -->
+  <script>
+/* Vicarte project data and cards. Used by index.html, portfolio.html and project.html.
+   To add details to a project, fill in any optional field below. Empty fields are never shown.
+     description: 'One or two sentences.'
+     location:    'City'
+     overview:    ['Paragraph about purpose, design direction, requirements.']
+     gallery:     ['/images/photo-2.jpg', '/images/detail-1.jpg']
+     specs:       { 'Materials': '', 'Cabinet finishes': '', 'Hardware': '', 'Design style': '' }
+     highlights:  ['Space optimization note', 'Storage solution']
+   featured: true puts a project in the Featured filter; the first three featured ones lead the homepage. */
+(function () {
+  const CATEGORIES = {
+    kitchen:  { label: 'Kitchen Design',   filter: 'Kitchen' },
+    cabinet:  { label: 'Custom Cabinetry', filter: 'Cabinetry' },
+    interior: { label: 'Interior Design',  filter: 'Interior' },
+    aluminum: { label: 'Aluminum Systems', filter: 'Aluminum' }
+  };
 
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
-  <div class="lightbox-frame" id="lightboxFrame" onclick="event.stopPropagation()"></div>
-  <div class="lightbox-caption" id="lightboxCaption"></div>
-  <button class="lightbox-prev" onclick="event.stopPropagation(); changeLightboxImage(-1)">&#10094;</button>
-  <button class="lightbox-next" onclick="event.stopPropagation(); changeLightboxImage(1)">&#10095;</button>
-</div>
+  const p = (id, category, title, image, extra) => Object.assign({ id, category, title, image: '/images/' + image }, extra);
+  const PROJECTS = [
+    p('aluminum-carcass-kitchen', 'aluminum', 'Aluminum Carcass Kitchen', 'aluminum1.jpg', { featured: true }),
+    p('aluminum-modular-kitchen', 'aluminum', 'Aluminum Modular Kitchen', 'aluminum12.jpg'),
+    p('aluminum-kitchen-pantry-frames', 'aluminum', 'Aluminum Kitchen Pantry Frames', 'aluminum3.jpg'),
+    p('imported-aluminum-doors', 'aluminum', 'Imported Aluminum Doors', 'aluminum8.jpg'),
+    p('modern-kitchen', 'kitchen', 'Modern Kitchen', 'services6.jpg'),
+    p('luxury-kitchen', 'kitchen', 'Luxury Kitchen', 'horizontal5.jpg', { featured: true }),
+    p('classic-shaker-pvc-door', 'kitchen', 'Classic Shaker-style With PVC Door', 'kitchen10.jpg'),
+    p('modern-contemporary-kitchen', 'kitchen', 'Modern Contemporary Kitchen', 'kitchen6.jpg'),
+    p('high-gloss-marble-kitchen', 'kitchen', 'High Gloss Marble Kitchen', 'kitchen11.jpg'),
+    p('pvc-vacuum-laminated-kitchen', 'kitchen', 'PVC Vacuum Laminated Kitchen', 'services2.jpg'),
+    p('wooden-cabinets', 'cabinet', 'Wooden Cabinets', 'cabinet1.jpg'),
+    p('modern-cabinets', 'cabinet', 'Modern Cabinets', 'cabinet2.jpg'),
+    p('laminated-marine-cabinets', 'cabinet', 'PVC & Melamine Laminated Marine Cabinets', 'cabinet13.jpg'),
+    p('japanese-scandinavian-closet', 'cabinet', 'Japanese-Scandinavian Closet System', 'cabinet8.jpg'),
+    p('walnut-closet-dressing-nook', 'cabinet', 'Walnut Closet & Dressing Nook', 'services1.jpg'),
+    p('walnut-media-wall', 'interior', 'Walnut Media Wall', 'interior2.jpg', { featured: true }),
+    p('commercial-marble-lobby', 'interior', 'Commercial Marble Lobby Area', 'interior6.jpg')
+  ];
 
-<script>
-  /* ---- NAV — lives only on the hero. Once its bottom edge passes the
-     top of the viewport the navbar is fully hidden (not just faded),
-     and it only returns when scrolling back up into the hero. ---- */
-  const nb = document.getElementById('navbar');
-  const heroEl = document.getElementById('page-hero');
-  const scrollProgress = document.getElementById('scrollProgress');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  function updateNavVisibility() {
-    const heroBottom = heroEl.getBoundingClientRect().bottom;
-    const pastHero = heroBottom <= 0;
-    nb.classList.toggle('hide-navbar', pastHero);
-    document.body.classList.toggle('past-hero', pastHero);
+  function card(project, className) {
+    const cat = CATEGORIES[project.category].label;
+    return `<a class="pj-card ${className || ''}" href="/project.html?id=${project.id}">
+      <img src="${esc(project.image)}" alt="${esc(project.title)}" loading="lazy" decoding="async">
+      <span class="pj-info">
+        <span class="pj-cat">${cat}</span>
+        <span class="pj-title">${esc(project.title)}</span>
+        ${project.description ? `<span class="pj-desc">${esc(project.description)}</span>` : ''}
+        <span class="pj-cue">View Photo <span aria-hidden="true">&rarr;</span></span>
+      </span>
+    </a>`;
   }
 
-  window.addEventListener('scroll', () => {
-    updateNavVisibility();
+  window.Vicarte = { CATEGORIES, PROJECTS, card, esc };
+})();
 
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-    scrollProgress.style.width = pct + '%';
-  }, { passive: true });
-
-  updateNavVisibility();
-
-  /* ---- NAV DROPDOWNS — delayed close so quick mouse movement
-     between the link and the panel never gets caught in the gap ---- */
-  document.querySelectorAll('.nav-dropdown').forEach(dd => {
-    let closeTimer;
-    dd.addEventListener('mouseenter', () => {
-      clearTimeout(closeTimer);
-      dd.classList.add('open');
+  </script>
+  <script>
+    const nb = document.getElementById('navbar');
+    const solid = () => nb.classList.toggle('scrolled', scrollY > 40);
+    addEventListener('scroll', solid, { passive: true });
+    solid();
+    document.querySelectorAll('.nav-dropdown').forEach(dd => {
+      let t;
+      dd.addEventListener('mouseenter', () => { clearTimeout(t); dd.classList.remove('dismissed'); dd.classList.add('open'); });
+      dd.addEventListener('mouseleave', () => { t = setTimeout(() => dd.classList.remove('open'), 300); });
+      dd.addEventListener('focusout', e => { if (!dd.contains(e.relatedTarget)) dd.classList.remove('dismissed'); });
+      dd.addEventListener('keydown', e => { if (e.key === 'Escape') { dd.querySelector('a').focus(); dd.classList.remove('open'); dd.classList.add('dismissed'); } });
     });
-    dd.addEventListener('mouseleave', () => {
-      closeTimer = setTimeout(() => dd.classList.remove('open'), 300);
-    });
-  });
 
-  /* ---- MOBILE MENU (opened from the hero hamburger or the floating button) ---- */
-  document.getElementById('hamburger').addEventListener('click', () => document.getElementById('mobileOverlay').classList.add('open'));
-  document.getElementById('mobileFab').addEventListener('click', () => document.getElementById('mobileOverlay').classList.add('open'));
-  document.getElementById('mobClose').addEventListener('click', closeMob);
-  function closeMob() { document.getElementById('mobileOverlay').classList.remove('open'); }
-  window.closeMob = closeMob;
-
-  /* ---- SCROLL REVEAL (gallery cards) ---- */
-  const posts = document.querySelectorAll('.ig-post');
-  posts.forEach((el, i) => { el.classList.add('reveal'); el.style.transitionDelay = (i % 6) * 45 + 'ms'; });
-  const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); } });
-  }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
-  posts.forEach(el => revealObserver.observe(el));
-
-  /* ---- Center the active filter pill in the scrollable strip on mobile ---- */
-  function centerActiveFilter(btn) {
-    if (window.innerWidth > 640 || !btn) return;
-    const row = document.querySelector('.filter-row');
-    const target = btn.offsetLeft - (row.clientWidth / 2) + (btn.clientWidth / 2);
-    row.scrollTo({ left: target, behavior: 'smooth' });
-  }
-
-  /* ---- FILTER ---- */
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const galleryCount = document.getElementById('galleryCount');
-
-  function updateCount(filter) {
-    const visible = [...posts].filter(p => filter === 'all' || p.getAttribute('data-cat') === filter);
-    const label = filter === 'all' ? 'projects' : (filter === 'aluminum' ? 'aluminum projects' : filter + ' projects');
-    galleryCount.innerHTML = '<b>' + visible.length + '</b> ' + label;
-  }
-
-  function filterPortfolio(filter) {
-    posts.forEach(item => {
-      const match = filter === 'all' || item.getAttribute('data-cat') === filter;
-      item.style.display = match ? '' : 'none';
-    });
-    updateCount(filter);
-  }
-
-  const urlParams = new URLSearchParams(window.location.search);
-  const filterParam = urlParams.get('filter');
-  let initialFilter = 'all';
-  if (filterParam) {
-    filterBtns.forEach(b => b.classList.remove('active'));
-    const match = [...filterBtns].find(b => b.getAttribute('data-filter') === filterParam);
-    if (match) { match.classList.add('active'); initialFilter = filterParam; centerActiveFilter(match); }
-  }
-  filterPortfolio(initialFilter);
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      filterPortfolio(btn.getAttribute('data-filter'));
-      centerActiveFilter(btn);
-    });
-  });
-
-  /* ---- LIGHTBOX ---- */
-  let currentImageIndex = 0;
-  let lightboxPosts = [];
-  let touchStartX = 0;
-
-  function openLightbox(postEl) {
-    lightboxPosts = Array.from(posts).filter(p => p.style.display !== 'none');
-    currentImageIndex = lightboxPosts.indexOf(postEl);
-    if (currentImageIndex === -1) currentImageIndex = 0;
-    updateLightboxImage();
-    document.getElementById('lightbox').classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-  window.openLightbox = openLightbox;
-
-  function updateLightboxImage() {
-    const post = lightboxPosts[currentImageIndex];
-    if (!post) return;
-    const frame = document.getElementById('lightboxFrame');
-    const caption = document.getElementById('lightboxCaption');
-    frame.innerHTML = post.querySelector('.ig-post-thumb').innerHTML;
-    const title = post.getAttribute('data-title') || 'Project';
-    const category = post.getAttribute('data-category') || 'Design';
-    caption.innerHTML = `<h3>${title}</h3><span>${category}</span>`;
-  }
-
-  function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('active');
-    document.body.style.overflow = '';
-  }
-  window.closeLightbox = closeLightbox;
-
-  function changeLightboxImage(direction) {
-    if (lightboxPosts.length === 0) return;
-    currentImageIndex = (currentImageIndex + direction + lightboxPosts.length) % lightboxPosts.length;
-    updateLightboxImage();
-  }
-  window.changeLightboxImage = changeLightboxImage;
-
-  document.addEventListener('keydown', (e) => {
-    if (document.getElementById('lightbox').classList.contains('active')) {
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') changeLightboxImage(-1);
-      if (e.key === 'ArrowRight') changeLightboxImage(1);
+    /* ---- MOBILE MENU ---- */
+    const burger = document.getElementById('hamburger');
+    const menu = document.getElementById('mobileOverlay');
+    const behind = document.querySelectorAll('#navbar, main, footer');
+    function setMenu(open) {
+      menu.classList.toggle('open', open);
+      document.body.classList.toggle('menu-open', open);
+      burger.setAttribute('aria-expanded', open);
+      behind.forEach(el => el.inert = open);
     }
-  });
+    function closeMob() { if (menu.classList.contains('open')) { setMenu(false); burger.focus(); } }
+    window.closeMob = closeMob;
+    burger.addEventListener('click', () => { setMenu(true); document.getElementById('mobClose').focus(); });
+    document.getElementById('mobClose').addEventListener('click', closeMob);
+    addEventListener('keydown', e => { if (e.key === 'Escape') closeMob(); });
+    matchMedia('(min-width: 1101px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
-  /* ---- Swipe left/right to navigate the lightbox on touch devices ---- */
-  const lightboxEl = document.getElementById('lightbox');
-  lightboxEl.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-  lightboxEl.addEventListener('touchend', (e) => {
-    const deltaX = e.changedTouches[0].screenX - touchStartX;
-    if (Math.abs(deltaX) > 50) changeLightboxImage(deltaX < 0 ? 1 : -1);
-  }, { passive: true });
-</script>
+
+    /* ---- FILTERING ---- */
+    const { CATEGORIES, PROJECTS, card } = Vicarte;
+    const FILTERS = [['all', 'All Projects'], ['featured', 'Featured'], ...Object.entries(CATEGORIES).map(([k, c]) => [k, c.filter])];
+    const grid = document.getElementById('grid');
+    const bar = document.getElementById('filters');
+    bar.innerHTML = FILTERS.map(([k, label]) => `<button type="button" data-filter="${k}">${label}</button>`).join('');
+
+    /* asymmetric rows that always fill the width: [8,4] [4,4,4] [4,8], with tidy leftovers */
+    function layout(n) {
+      const rows = [['w8', 'row-a'], ['', '', ''], ['row-a', 'w8']], out = [];
+      for (let r = 0; out.length < n; r++) {
+        const left = n - out.length, row = rows[r % 3];
+        out.push(...(left >= row.length ? row : left === 1 ? ['w12'] : ['w6', 'w6']));
+      }
+      return out;
+    }
+
+    const { esc } = Vicarte;
+    const slides = PROJECTS.filter(p => p.featured).length > 1 ? PROJECTS.filter(p => p.featured) : PROJECTS.slice(0, 3);
+    const feature = document.getElementById('feature'), peek = document.getElementById('peek');
+    let slide = 0;
+    function showSlide(i) {
+      slide = (i + slides.length) % slides.length;
+      const p = slides[slide], next = slides[(slide + 1) % slides.length];
+      const url = '/project.html?id=' + p.id;
+      const [first, ...rest] = p.title.split(' ');
+      document.getElementById('showCat').textContent = CATEGORIES[p.category].label;
+      document.getElementById('showTitle').innerHTML = `${esc(first)}<span>&mdash;${esc(rest.join(' '))}</span>`;
+      const go = document.getElementById('showGo');
+      go.href = feature.href = url;
+      go.setAttribute('aria-label', 'View ' + p.title);
+      feature.innerHTML = `<img src="${esc(p.image)}" alt="${esc(p.title)}" fetchpriority="high">`;
+      peek.innerHTML = `<img src="${esc(next.image)}" alt="">`;
+      peek.setAttribute('aria-label', 'Show ' + next.title);
+    }
+    peek.addEventListener('click', () => showSlide(slide + 1));
+    document.getElementById('similar').addEventListener('click', () => {
+      show(slides[slide].category, true);
+      document.getElementById('results').scrollIntoView();
+    });
+    showSlide(0);
+
+    /* ---- PHOTO ZOOM ---- */
+    const zoom = document.getElementById('zoom'), stage = document.getElementById('zoomStage'), zimg = document.getElementById('zoomImg');
+    let photos = [], at = 0, touchX = null;
+    function setPhoto(i) {
+      at = (i + photos.length) % photos.length;
+      const p = photos[at];
+      stage.classList.remove('zoomed');
+      zimg.src = p.image; zimg.alt = p.title;
+      document.getElementById('zoomTitle').textContent = p.title;
+      document.getElementById('zoomLink').href = '/project.html?id=' + p.id;
+    }
+    function openZoom(list, i) {
+      photos = list; setPhoto(i);
+      zoom.showModal(); document.body.classList.add('zoom-open');
+    }
+    const plain = e => !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey);
+    feature.addEventListener('click', e => { if (!plain(e)) return; e.preventDefault(); openZoom(slides, slide); });
+    grid.addEventListener('click', e => {
+      const c = e.target.closest('.pj-card');
+      if (!c || !plain(e)) return;
+      e.preventDefault();
+      const list = [...grid.querySelectorAll('.pj-card')].map(a => PROJECTS.find(p => p.id === new URL(a.href).searchParams.get('id')));
+      openZoom(list, [...grid.children].indexOf(c));
+    });
+    zimg.addEventListener('click', e => {
+      const box = zimg.getBoundingClientRect();
+      const x = (e.clientX - box.left) / box.width, y = (e.clientY - box.top) / box.height;
+      if (stage.classList.toggle('zoomed')) stage.scrollTo(x * stage.scrollWidth - stage.clientWidth / 2, y * stage.scrollHeight - stage.clientHeight / 2);
+    });
+    stage.addEventListener('touchstart', e => { touchX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    stage.addEventListener('touchend', e => {
+      if (touchX === null || stage.classList.contains('zoomed')) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) setPhoto(at + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    document.getElementById('zoomPrev').onclick = () => setPhoto(at - 1);
+    document.getElementById('zoomNext').onclick = () => setPhoto(at + 1);
+    document.getElementById('zoomClose').onclick = () => zoom.close();
+    zoom.addEventListener('close', () => document.body.classList.remove('zoom-open'));
+    zoom.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') setPhoto(at - 1);
+      if (e.key === 'ArrowRight') setPhoto(at + 1);
+    });
+
+    const reveal = 'IntersectionObserver' in window && new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.remove('pre'); reveal.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -40px 0px' });
+
+    function show(filter, updateUrl) {
+      if (!FILTERS.some(f => f[0] === filter)) filter = 'all';
+      const list = PROJECTS.filter(p => filter === 'all' || (filter === 'featured' ? p.featured : p.category === filter));
+      const sizes = layout(list.length);
+      grid.style.animation = 'none'; grid.offsetWidth; grid.style.animation = '';
+      grid.innerHTML = list.map((p, i) => card(p, sizes[i])).join('');
+      if (reveal) grid.querySelectorAll('.pj-card').forEach(c => { c.classList.add('pre'); reveal.observe(c); });
+      document.getElementById('empty').hidden = list.length > 0;
+      document.getElementById('count').textContent = list.length + (list.length === 1 ? ' project' : ' projects');
+      bar.querySelectorAll('button').forEach(b => {
+        const on = b.dataset.filter === filter;
+        b.setAttribute('aria-pressed', on);
+        if (on) bar.scrollTo({ left: b.offsetLeft - bar.clientWidth / 2 + b.clientWidth / 2 });
+      });
+      if (updateUrl) history.replaceState(null, '', filter === 'all' ? location.pathname : '?filter=' + filter);
+    }
+
+    bar.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      show(b.dataset.filter, true);
+      const results = document.getElementById('results');
+      if (results.getBoundingClientRect().top < 0) results.scrollIntoView();
+    });
+    document.getElementById('showAll').onclick = () => show('all', true);
+    show(new URLSearchParams(location.search).get('filter') || 'all');
+  </script>
 </body>
 </html>
