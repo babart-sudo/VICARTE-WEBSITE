@@ -679,7 +679,7 @@
     p('laminated-marine-cabinets', 'cabinet', 'PVC & Melamine Laminated Marine Cabinets', 'cabinet13.jpg'),
     p('japanese-scandinavian-closet', 'cabinet', 'Japanese-Scandinavian Closet System', 'cabinet8.jpg'),
     p('walnut-closet-dressing-nook', 'cabinet', 'Walnut Closet & Dressing Nook', 'services1.jpg'),
-    p('walnut-media-wall', 'interior', 'Walnut Media Wall', 'interior2.jpg', { featured: true }),
+    p('Classic Shaker-style With PVC Door', 'kitchen', 'Classic Shaker-style With PVC Door', 'kitchen10.jpg', { featured: true }),
     p('commercial-marble-lobby', 'interior', 'Commercial Marble Lobby Area', 'interior6.jpg')
   ];
 
@@ -687,7 +687,7 @@
 
   function card(project, className) {
     const cat = CATEGORIES[project.category].label;
-    return `<a class="pj-card ${className || ''}" href="/project.html?id=${project.id}">
+    return `<a class="pj-card ${className || ''}" href="/portfolio.html?id=${project.id}">
       <img src="${esc(project.image)}" alt="${esc(project.title)}" loading="lazy" decoding="async">
       <span class="pj-info">
         <span class="pj-cat">${cat}</span>
@@ -757,7 +757,7 @@
     function showSlide(i) {
       slide = (i + slides.length) % slides.length;
       const p = slides[slide], next = slides[(slide + 1) % slides.length];
-      const url = '/project.html?id=' + p.id;
+      const url = '/portfolio.html?id=' + p.id;
       const [first, ...rest] = p.title.split(' ');
       document.getElementById('showCat').textContent = CATEGORIES[p.category].label;
       document.getElementById('showTitle').innerHTML = `${esc(first)}<span>&mdash;${esc(rest.join(' '))}</span>`;
@@ -850,5 +850,44 @@
     document.getElementById('showAll').onclick = () => show('all', true);
     show(new URLSearchParams(location.search).get('filter') || 'all');
   </script>
+  <style>
+  .show-desc { max-width: 40ch; margin: -16px 0 28px; font-size: 15px; line-height: 1.7; color: var(--text-2); }
+  .pj-grid .pj-card .pj-desc { max-height: 6em; margin-top: 8px; opacity: 1; }
+  #zoomLink { display: none; }
+  @media (max-width: 640px) { .pj-grid .pj-card:not(:nth-child(3n+1)) .pj-desc { display: none; } }
+</style>
+<script>
+  const DESC = {
+    'aluminum-carcass-kitchen': 'A kitchen built on durable aluminum cabinet frames.',
+    'aluminum-modular-kitchen': 'Modular aluminum cabinetry for a flexible kitchen layout.',
+    'aluminum-kitchen-pantry-frames': 'Aluminum-framed pantry storage for an organized kitchen.',
+    'imported-aluminum-doors': 'Imported aluminum doors with a clean, modern profile.',
+    'modern-kitchen': 'Simple lines and practical storage for everyday living.',
+    'luxury-kitchen': 'An elegant kitchen designed as the centerpiece of the home.',
+    'classic-shaker-pvc-door': 'Timeless Shaker-style fronts finished with PVC doors.',
+    'modern-contemporary-kitchen': 'A current look with a functional, uncluttered layout.',
+    'high-gloss-marble-kitchen': 'Glossy cabinet fronts paired with a marble look.',
+    'pvc-vacuum-laminated-kitchen': 'Smooth PVC vacuum-laminated fronts that are easy to wipe.',
+    'wooden-cabinets': 'Warm wood tones with generous storage.',
+    'modern-cabinets': 'Streamlined cabinets that keep a room tidy.',
+    'laminated-marine-cabinets': 'Marine board cabinets with PVC and melamine laminate.',
+    'japanese-scandinavian-closet': 'A calm, light closet system with ordered storage.',
+    'walnut-closet-dressing-nook': 'Walnut-toned storage with a dedicated dressing space.',
+    'walnut-media-wall': 'A walnut-toned feature wall that frames the media area.',
+    'commercial-marble-lobby': 'A marble-look lobby made for a polished first impression.'
+  };
+  PROJECTS.forEach(p => p.description = DESC[p.id]);
+
+  document.getElementById('showTitle').insertAdjacentHTML('afterend', '<p class="show-desc" id="showDesc"></p>');
+  const baseSlide = showSlide;
+  showSlide = i => {
+    baseSlide(i);
+    document.getElementById('showDesc').textContent = slides[slide].description || '';
+    document.getElementById('showGo').setAttribute('aria-label', 'Next project');
+  };
+  document.getElementById('showGo').addEventListener('click', e => { e.preventDefault(); showSlide(slide + 1); });
+  showSlide(slide);
+  show(new URLSearchParams(location.search).get('filter') || 'all');
+</script>
 </body>
 </html>

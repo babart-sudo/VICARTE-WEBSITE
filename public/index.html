@@ -3379,7 +3379,7 @@
     #hero { min-height:640px; height:100svh; }
     .hero-slide { filter:none; }
     .hero-slide::after { background:linear-gradient(90deg,rgba(17,26,39,.88),rgba(17,26,39,.55) 45%,transparent 78%),linear-gradient(0deg,rgba(17,26,39,.9),transparent 40%); }
-    .hero-content { align-self:center; margin:0; max-width:900px; padding:80px 24px 60px clamp(24px,8vw,128px); }
+    .hero-content { align-self:flex-end; margin:0; max-width:900px; padding:90px 24px clamp(110px,14vh,150px) clamp(24px,8vw,128px); }
     .hero-eyebrow { text-transform:none; letter-spacing:.04em; font-weight:400; font-size:15px; }
     .hero-title { font-size:clamp(44px,7vw,100px); line-height:1; }
     .hero-sub { font-size:17px; max-width:480px; line-height:1.75; }
@@ -3399,6 +3399,19 @@
       .hero-bar .hero-dot { width:32px; }
     }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-delay:0s!important; transition-duration:.01ms!important; transition-delay:0s!important; } .about-badge { animation:none; } }
+    /* Hero description: plain text like reference */
+    @media (min-width:1101px) {
+      #hero .hero-content { align-self:stretch; width:100%; max-width:none; display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-start; padding-bottom:clamp(150px,20vh,210px); }
+      #hero .hero-title { margin-bottom:36px; }
+      #hero .hero-sub {
+        position:absolute; right:clamp(20px,4vw,48px); bottom:clamp(150px,20vh,210px);
+        width:340px; max-width:none; margin:0; padding:0; text-align:left;
+        font-family:'Times New Roman',Times,serif; font-style:normal; font-weight:400;
+        font-size:16px; line-height:1.55; color:var(--white);
+        background:none; border:0; outline:0;
+  
+    }
+}
   </style>
 </head>
 
@@ -3475,7 +3488,7 @@
     </div>
 
     <div class="hero-bar">
-      <div class="hero-dots"><button type="button" class="hero-dot active" onclick="heroGo(0)" aria-label="Show photo 1"></button><button type="button" class="hero-dot" onclick="heroGo(1)" aria-label="Show photo 2"></button><button type="button" class="hero-dot" onclick="heroGo(2)" aria-label="Show photo 3"><button type="button" class="hero-dot" onclick="heroGo(3)" aria-label="Show photo 4"></button></button></div>
+      <div class="hero-dots"><button type="button" class="hero-dot active" onclick="heroGo(0)" aria-label="Show photo 1"></button><button type="button" class="hero-dot" onclick="heroGo(1)" aria-label="Show photo 2"></button><button type="button" class="hero-dot" onclick="heroGo(2)" aria-label="Show photo 3"></button><button type="button" class="hero-dot" onclick="heroGo(3)" aria-label="Show photo 4"></button></div>
       <button type="button" id="heroPause" aria-label="Pause slideshow">&#10074;&#10074;</button>
       <button type="button" class="hero-prev" onclick="heroSlide(-1)" aria-label="Previous photo">&#10094;</button>
       <button type="button" class="hero-next" onclick="heroSlide(1)" aria-label="Next photo">&#10095;</button>
@@ -3572,7 +3585,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
               </span>
               <div>
-                <div class="lbl">Call for a Free Consult</div>
+                <div class="lbl">Call for a Consult</div>
                 <div class="num">(032) 4654207</div>
               </div>
             </div>
